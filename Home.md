@@ -29,17 +29,19 @@ $ conda install pyomero-upload
 
 The images need to be pulled from DockerHub23 [TODO: Sign-up and deploy pre-built images to DockerHub and provide URL here] or built in sequence and available in the system’s local Docker image repository so that the inheritance chain is completed successfully. Once the images are present, the Docker containers are ready to be instantiated with the run command and any desired configuration parameters, as specified in the README.md24. In order to instruct commands within a Docker container, an interactive shell can be established with the standard ‘exec’ command: 
 
+```
 $ docker exec -it omero-uploader bash 
+```
 
-Apple MacOS and Linux Users (64-bit) 
+### Apple MacOS and Linux Users (64-bit) 
 
 For users running 64-bit Linux and Mac OS systems, the library can be installed in a Conda environment. Installation through Conda follows the typical usage pattern, except that the OMERO Python library requires Python 2.7 so a corresponding Conda environment must be created with this configuration. Additionally, the OMERO Python and PyOmeroUpload packages are only available through the Bioconda channel. Therefore, Conda must be instructed to use this channel explicitly, demonstrated in the environment setup commands25 as follows: 
 
+```
 $ conda create --name omero_upload python=2.7 
-
 $ source activate omero_upload 
-
 $ conda install pyomero-upload 
+```
 
 With the PyOmeroUpload Conda package installed or the desired containers in a running state, the user is ready to instruct commands in the appropriate environment. The user may initiate a Python shell from their CLI terminal (either in Linux, Mac OS or within the Docker container on Windows), and then import the OMERO Python API and PyOmeroUpload libraries. The PyOmeroUpload modules can be executed to upload the accompanying sample data [TODO: provide data repository URL for sample data] with an invocation of the data transfer manager as shown in the figure below. The user specifies the designated metadata parser(s), the target directory and, if desired, an alternative custom data transformation function with which to process collections of single images into n-dimensional images. If no data transformation function is specified but the hypercube option is still present, the uploader will attempt to transform the data into five-dimensional hypercubes according to the following rules: 
 
