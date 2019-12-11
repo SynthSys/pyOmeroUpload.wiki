@@ -48,19 +48,19 @@ The second use case is aimed at researchers who wish to perform ad hoc deposits 
  
 These notebooks can be run on any Jupyter notebook server, provided the required PyOmeroUpload, OMERO Python or requests library are installed in the corresponding Conda environment. As with the first use case, the following instructions assume that the user is running the toolkit on a Windows PC, and therefore include the initial steps for running the relevant Docker container. 
 
-Pull the Docker images in Windows PowerShell or a terminal: 
+1. Pull the Docker images in Windows PowerShell or a terminal: 
 
 ```
 $ docker pull omero_jupyter 
 ```
 
-Run the omero-jupyter container with a volume mounted to a host data directory in the ‘Uploader’ Windows user space, a writable volume mounted to the sample notebooks directory and the guest port ‘8888’ exposed through the host port ‘8888’: 
+2. Run the omero-jupyter container with a volume mounted to a host data directory in the ‘Uploader’ Windows user space, a writable volume mounted to the sample notebooks directory and the guest port ‘8888’ exposed through the host port ‘8888’: 
 
 ```
 $ docker run --name omero-jupyter -p 8888:8888 -v ‘/c/Users/Uploader/microscope_data:/home/jovyan/microscope_data:ro’ -v ‘/c/Users/Uploader/git_projects/OMEROConnect/omero_jupyter/notebooks:/home/jovyan/work:rw’ omero_jupyter 
 ```
 
-A Jupyter Notebook server is now running in the Docker container, and the port mapping permits access through an internet browser running on the host computer, i.e. via http://127.0.0.1:8888. An access token string is required, which is either available in the output from the command executed in step 2, or by executing the ‘jupyter notebook list’ command in the Docker container (or on the Jupyter Notebook server host) 
+3. A Jupyter Notebook server is now running in the Docker container, and the port mapping permits access through an internet browser running on the host computer, i.e. via http://127.0.0.1:8888. An access token string is required, which is either available in the output from the command executed in step 2, or by executing the ‘jupyter notebook list’ command in the Docker container (or on the Jupyter Notebook server host) 
 
 The sample notebooks are available in the ‘/work’ directory in Jupyter, and any saved modifications are persisted in the original files located on the host computer, due to the writable mounted volume 
 
