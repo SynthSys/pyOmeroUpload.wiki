@@ -14,8 +14,8 @@ The uploader toolkit software is extensible in the sense that the metadata parse
 
 To cater for Windows OS users, and to minimize complexity, the OMERO Python library and PyOmeroUpload package have been integrated into portable Docker image definitions. These images are specified by a hierarchy of Dockerfiles that build upon one another, and all inherit from a base image which incorporates the library in a ready-baked Conda environment. The base image itself inherits from a parent OpenJDK 821 Docker official image, which includes the required Java version for compatibility with version 5.4.10 of the OMERO library. There are five Docker images in total, as described in the table below. This system of inheritance has been implemented because it minimizes the effort required to upgrade the version of the OMERO library that is specified, since only the Dockerfile for the base image must be modified and then all successive images automatically include the new library when they are rebuilt. Likewise, the first child image incorporating the PyOmeroUpload library can be easily updated to accommodate new versions of the uploader library. Concomitantly, the ongoing maintenance of each antecedent Docker image is easily managed because individual Dockerfiles have clearly delineated roles with particular dependencies that can be updated independently of one another. 
 
-# Operation
-## Apple MacOS and Linux Users (64-bit) 
+## Operation
+### Apple MacOS and Linux Users (64-bit) 
 
 The intended operation of the PyOmeroUpload library is designed to support users with a range of software experience levels, as explored in later sections. At the least complex end of the usage spectrum, for users running 64-bit Linux and Mac OS systems, the library can be installed in a Conda environment. Installation through Conda follows the typical usage pattern, except that the OMERO Python library requires Python 2.7 so a corresponding Conda environment must be created with this configuration. Additionally, the OMERO Python and PyOmeroUpload packages are only available through the Bioconda channel. Therefore, Conda must be instructed to use this channel explicitly, demonstrated in the environment setup commands23 as follows: 
 
@@ -24,3 +24,29 @@ $ conda create --name omero_upload python=2.7
 $ source activate omero_upload 
 $ conda install pyomero-upload 
 ```
+
+### Microsoft Windows Users (64-bit) 
+
+The images need to be pulled from DockerHub23 [TODO: Sign-up and deploy pre-built images to DockerHub and provide URL here] or built in sequence and available in the system’s local Docker image repository so that the inheritance chain is completed successfully. Once the images are present, the Docker containers are ready to be instantiated with the run command and any desired configuration parameters, as specified in the README.md24. In order to instruct commands within a Docker container, an interactive shell can be established with the standard ‘exec’ command: 
+
+$ docker exec -it omero-uploader bash 
+
+Apple MacOS and Linux Users (64-bit) 
+
+For users running 64-bit Linux and Mac OS systems, the library can be installed in a Conda environment. Installation through Conda follows the typical usage pattern, except that the OMERO Python library requires Python 2.7 so a corresponding Conda environment must be created with this configuration. Additionally, the OMERO Python and PyOmeroUpload packages are only available through the Bioconda channel. Therefore, Conda must be instructed to use this channel explicitly, demonstrated in the environment setup commands25 as follows: 
+
+$ conda create --name omero_upload python=2.7 
+
+$ source activate omero_upload 
+
+$ conda install pyomero-upload 
+
+With the PyOmeroUpload Conda package installed or the desired containers in a running state, the user is ready to instruct commands in the appropriate environment. The user may initiate a Python shell from their CLI terminal (either in Linux, Mac OS or within the Docker container on Windows), and then import the OMERO Python API and PyOmeroUpload libraries. The PyOmeroUpload modules can be executed to upload the accompanying sample data [TODO: provide data repository URL for sample data] with an invocation of the data transfer manager as shown in the figure below. The user specifies the designated metadata parser(s), the target directory and, if desired, an alternative custom data transformation function with which to process collections of single images into n-dimensional images. If no data transformation function is specified but the hypercube option is still present, the uploader will attempt to transform the data into five-dimensional hypercubes according to the following rules: 
+
+1.       Target directory contains sub-directories named ‘pos{xxx}’, each of which corresponds to a microscope position, where ‘{xxx}’ is a unique numeric identifier for that position 
+
+2.      Within each sub-directory, there are multiple image files per z-section, time point and channel 
+
+3.       Each image file adheres to a naming convention of ‘{abc}_{z-section}_{channel}_{timepoint}’ where ‘{abc}’ can be any arbitrary string [TODO: confirm filename convention] 
+
+Depending on network bandwidth and latency, the upload process can take some time. Once data are uploaded to the OMERO server, standard data curation procedures can be applied. 
