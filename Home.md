@@ -12,8 +12,6 @@ The uploader toolkit software is extensible in the sense that the metadata parse
 
 ### OMEROConnect
 
-OMEROConnect 
-
 To cater for Windows OS users, and to minimize complexity, the OMERO Python library and PyOmeroUpload package have been integrated into portable Docker image definitions. These images are specified by a hierarchy of Dockerfiles that build upon one another, and all inherit from a base image which incorporates the library in a ready-baked Conda environment. The base image itself inherits from a parent OpenJDK 821 Docker official image, which includes the required Java version for compatibility with version 5.4.10 of the OMERO library. There are five Docker images in total, as described in the table below. This system of inheritance has been implemented because it minimizes the effort required to upgrade the version of the OMERO library that is specified, since only the Dockerfile for the base image must be modified and then all successive images automatically include the new library when they are rebuilt. Likewise, the first child image incorporating the PyOmeroUpload library can be easily updated to accommodate new versions of the uploader library. Concomitantly, the ongoing maintenance of each antecedent Docker image is easily managed because individual Dockerfiles have clearly delineated roles with particular dependencies that can be updated independently of one another. 
 
  
