@@ -18,12 +18,6 @@ To cater for Windows OS users, and to minimize complexity, the OMERO Python libr
 
 The intended operation of the PyOmeroUpload library is designed to support users with a range of software experience levels, as explored in later sections. At the least complex end of the usage spectrum, the library can be installed in a Conda environment, or the Docker images downloaded from DockerHub.
 
-```
-$ conda create --name omero_upload python=2.7 
-$ source activate omero_upload 
-$ conda install pyomero-upload 
-```
-
 ### Microsoft Windows Users (64-bit) 
 
 The images need to be pulled from DockerHub23 [TODO: Sign-up and deploy pre-built images to DockerHub and provide URL here] or built in sequence and available in the system’s local Docker image repository so that the inheritance chain is completed successfully. Once the images are present, the Docker containers are ready to be instantiated with the run command and any desired configuration parameters, as specified in the README.md24. In order to instruct commands within a Docker container, an interactive shell can be established with the standard ‘exec’ command: 
