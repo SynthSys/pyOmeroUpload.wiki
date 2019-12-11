@@ -45,3 +45,25 @@ With the PyOmeroUpload Conda package installed or the desired containers in a ru
 3. Each image file adheres to a naming convention of ‘{abc}_{z-section}_{channel}_{timepoint}’ where ‘{abc}’ can be any arbitrary string [TODO: confirm filename convention] 
 
 Depending on network bandwidth and latency, the upload process can take some time. Once data are uploaded to the OMERO server, standard data curation procedures can be applied. 
+
+Using the Toolkit 
+
+With the PyOmeroUpload Conda package installed or the desired containers in a running state, the user is ready to instruct commands in the appropriate environment. The user may initiate a Python shell from their CLI terminal (either in Linux, Mac OS or within the Docker container on Windows), and then import the OMERO Python API and PyOmeroUpload libraries. The PyOmeroUpload modules can be executed to upload the accompanying sample data [TODO: provide data repository URL for sample data] with an invocation of the data transfer manager as shown in the figure below. The user specifies the designated metadata parser(s), the target directory and, if desired, an alternative custom data transformation function with which to process collections of single images into n-dimensional images. If no data transformation function is specified but the hypercube option is still present, the uploader will attempt to transform the data into five-dimensional hypercubes according to the following rules: 
+
+1.       Target directory contains sub-directories named ‘pos{xxx}’, each of which corresponds to a microscope position, where ‘{xxx}’ is a unique numeric identifier for that position 
+
+2.      Within each sub-directory, there are multiple image files per z-section, time point and channel 
+
+3.       Each image file adheres to a naming convention of ‘{abc}_{z-section}_{channel}_{timepoint}’ where ‘{abc}’ can be any arbitrary string [TODO: confirm filename convention] 
+
+Depending on network bandwidth and latency, the upload process can take some time. Once data are uploaded to the OMERO server, standard data curation procedures can be applied. 
+
+ 
+
+[TODO: This is a placeholder image; to be replaced with a figure showing CLI usage of PyOmeroUpload, to be produced when the Conda package build is fixed] 
+
+Slightly more advanced usage of the toolkit can be achieved with the Jupyter Notebook server Docker image. Users can invoke the PyOmeroUpload data transfer manager functions directly, by importing the relevant packages. Assuming the omero-jupyter container has been initiated with the required volume mounts (see the OMEROConnect repository README.md), the sample Jupyter Notebook ‘test_omero_upload.ipynb’ in the work directory can be executed to demonstrate upload to the demonstration OME OMERO server. Users must provide their own login credentials for access to this server, and this requires registration26. Alternatively, if users have access to another OMERO server, the relevant configuration parameters can be adjusted in the notebook’s global variables. Other notebooks in the image are ‘test_omero_query.ipynb’ and ‘test_omero_api.ipynb’, for data retrieval from an OMERO server via either the service level APIs or the JSON API respectively. These notebooks demonstrate interactive querying, and can be adapted for deeper analysis and visualization using the included Python libraries such as Pandas27, NumPy28, Matplotlib29 and seaborn30. 
+
+For developers, the omero_ide image provides a fully-fledged IDE (Integrated Development Environment) featuring JetBrains’ PyCharm31 Community edition. Like the Jupyter image, the IDE image comes with the same pre-built Conda environment and required libraries installed. In addition, the IDE container runs an OpenSSH32 server that enables users to establish an X1133 SSH connection so that the IDE GUI can be displayed, as if the IDE is running on the host system. For Linux and Mac OS users, the connection can be established simply by entering the standard ssh -X jovyan@127.0.0.1 -p 2222 in the command terminal. For Windows users, an X Server application must be installed such as MobaXTerm34 or XMing35, followed by the appropriate instructions to create an X11-enabled SSH session with username ‘jovyan’, host ‘127.0.0.1’ and port ‘2222’. 
+
+ 
